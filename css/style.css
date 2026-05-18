@@ -1,0 +1,197 @@
+/* =========================================
+   CSS KHUNG CHUNG
+   ========================================= */
+body, html {
+    background-color: #1b5e20; color: white; font-family: sans-serif;
+    text-align: center; margin: 0; padding: 0; width: 100%; height: 100%;
+    user-select: none; overflow: hidden;
+}
+h1 { margin-top: 0; font-size: 26px; color: #ffeb3b; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); padding-top: 20px;}
+h2 { margin: 10px 0; font-size: 20px; }
+.hidden { display: none !important; }
+
+/* =========================================
+   MAIN MENU SCREEN
+   ========================================= */
+#main-menu {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: url('../image/main_menu_bg.png'); 
+    background-size: cover; background-position: center; background-repeat: no-repeat;
+    z-index: 10000;
+}
+.menu-wrapper { position: absolute; width: 100%; height: 100%; top: 0; left: 0; }
+.developer-text {
+    position: absolute; bottom: 25%; left: 5%;
+    font-family: 'Press Start 2P', monospace; font-size: 10px; color: #00ffff; text-shadow: 0 0 8px #00ffff;
+}
+.menu-buttons {
+    position: absolute; display: flex; flex-direction: column; gap: 15px; 
+    align-items: flex-start; bottom: 8%; left: 5%; 
+}
+@keyframes neon-pulse-cyan {
+    0% { box-shadow: 0 0 5px #00ffff, inset 0 0 2px #00ffff; text-shadow: 0 0 5px #00ffff; }
+    50% { box-shadow: 0 0 20px #00ffff, inset 0 0 10px #00ffff; text-shadow: 0 0 15px #00ffff; }
+    100% { box-shadow: 0 0 5px #00ffff, inset 0 0 2px #00ffff; text-shadow: 0 0 5px #00ffff; }
+}
+.pixel-btn {
+    font-family: 'Press Start 2P', monospace; font-size: 14px; color: #00ffff; 
+    background-color: rgba(0, 0, 0, 0.5); border: 2px solid #00ffff; padding: 12px 0; 
+    cursor: pointer; text-align: center; min-width: 250px; 
+    animation: neon-pulse-cyan 1.5s infinite alternate; transition: transform 0.25s ease;
+}
+.pixel-btn:hover { color: #ffffff; background-color: rgba(0, 255, 255, 0.2); transform: scale(1.05); }
+.spooky-close { border-color: #ff0000 !important; color: #ff0000 !important; animation: none; margin-top: 10px; }
+.spooky-close:hover { background-color: #ff0000 !important; color: #fff !important; }
+
+/* =========================================
+   SẢNH CHỜ (LOBBY & CONSOLE ONLINE)
+   ========================================= */
+#lobby-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background-image: url('../image/lobby_bg_textless.jpg'); 
+    background-size: cover; background-position: center; background-repeat: no-repeat; z-index: 5000;
+}
+.lobby-zones-container {
+    position: absolute; width: 100%; height: 100%; display: flex; justify-content: space-between; align-items: center; padding: 0 5%; box-sizing: border-box;
+}
+.lobby-zone { flex: 1; display: flex; justify-content: center; align-items: center; position: relative; height: 100%; }
+#zone-portal { justify-content: flex-start; padding-left: 2%; }
+#zone-console { align-items: flex-end; padding-bottom: 12%; }
+#zone-tree { justify-content: flex-end; padding-right: 2%; }
+.spooky-btn-img { width: 180px; cursor: pointer; transition: transform 0.2s ease, filter 0.2s ease; }
+.spooky-btn-img:hover { transform: scale(1.08); filter: drop-shadow(0 0 20px rgba(255, 0, 0, 0.8)); }
+@keyframes float { 0% { transform: translateY(0px); } 50% { transform: translateY(-8px); } 100% { transform: translateY(0px); } }
+.floating-element { animation: float 3s ease-in-out infinite; }
+
+/* Console Danh Sách Phòng */
+.holographic-panel {
+    display: flex; flex-direction: column; gap: 10px; align-items: center;
+    background: rgba(0, 0, 0, 0.7); border: 2px solid #00ffff; padding: 20px; border-radius: 10px; box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+}
+.online-console { width: 320px; height: 400px; justify-content: flex-start; }
+.user-header { display: flex; justify-content: space-between; align-items: center; width: 100%; border-bottom: 2px solid #00ffff; padding-bottom: 10px; }
+.pixel-text-cyan { font-family: 'Press Start 2P', monospace; font-size: 9px; color: #00ffff; text-shadow: 0 0 5px #00ffff; }
+.pixel-text-red { font-family: 'Press Start 2P', monospace; font-size: 11px; color: #ff1744; text-shadow: 2px 2px 0px #000; }
+.holographic-input { background: rgba(0, 255, 255, 0.1); border: 1px solid #00ffff; color: #fff; font-family: 'Press Start 2P', monospace; font-size: 10px; padding: 8px; text-align: center; outline: none; }
+.short-input { width: 110px; }
+.coin-val { font-family: 'Press Start 2P', monospace; color: #00ffff; font-size: 10px; }
+
+.room-list-container {
+    width: 100%; height: 220px; overflow-y: auto; border: 1px solid rgba(0, 255, 255, 0.3); background: rgba(0, 0, 0, 0.5); padding: 5px; box-sizing: border-box;
+}
+.room-list-container::-webkit-scrollbar { width: 8px; }
+.room-list-container::-webkit-scrollbar-track { background: #000; border-left: 1px solid #00ffff; }
+.room-list-container::-webkit-scrollbar-thumb { background: #ff0000; border: 1px solid #fff; }
+ul#public-room-list { list-style: none; padding: 0; margin: 0; width: 100%; }
+.room-item { display: flex; justify-content: space-between; align-items: center; background: rgba(0, 255, 255, 0.1); border: 1px dashed #00ffff; padding: 8px; margin-bottom: 5px; font-family: 'Press Start 2P', monospace; font-size: 8px; color: #fff; }
+.room-full { opacity: 0.5; filter: grayscale(100%); pointer-events: none; }
+.private-join-section { display: flex; gap: 10px; width: 100%; justify-content: center; margin-top: 10px;}
+.pixel-btn-small { background: #000; color: #00ffff; border: 2px solid #00ffff; padding: 5px 10px; cursor: pointer; font-family: 'Press Start 2P', monospace; font-size: 8px; }
+.pixel-btn-small:hover:not(:disabled) { background: #00ffff; color: #000; }
+
+/* POP-UP TẠO PHÒNG */
+.holographic-modal {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    background: rgba(10, 0, 15, 0.95); border: 3px solid #ff0000; padding: 30px; border-radius: 10px;
+    z-index: 6000; box-shadow: 0 0 30px rgba(255, 0, 0, 0.8); display: flex; flex-direction: column; align-items: center;
+}
+.modal-actions { display: flex; flex-direction: column; gap: 15px; margin-top: 20px; }
+
+/* WAITING ROOM (SƠ ĐỒ GHẾ) */
+#waiting-room-screen {
+    position: fixed; top: 0; left: 0; width: 100vw; height: 100vh;
+    background: rgba(10, 0, 15, 0.95); z-index: 10000;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.seats-container { display: flex; gap: 20px; margin: 40px 0; }
+.seat {
+    width: 120px; height: 160px; border: 3px solid #ff0000; background: rgba(0,0,0,0.8);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; font-family: 'Press Start 2P', monospace; font-size: 10px; color: #fff;
+    box-shadow: inset 0 0 15px rgba(255,0,0,0.5);
+}
+.host-crown { position: absolute; top: -25px; font-size: 24px; text-shadow: 0 0 10px #ffeb3b; }
+.kick-btn {
+    position: absolute; top: -10px; right: -10px; background: #000; color: #ff0000; border: 2px solid #ff0000;
+    width: 25px; height: 25px; font-weight: bold; cursor: pointer; transition: all 0.2s; display: none;
+}
+.kick-btn:hover { background: #ff0000; color: #fff; box-shadow: 0 0 15px #ff0000; transform: scale(1.2); }
+.waiting-controls { display: flex; gap: 20px; }
+
+/* SỐP */
+.holographic-shop {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+    width: 600px; background: rgba(10, 0, 15, 0.95); border: 3px solid #ff0000; box-shadow: 0 0 30px rgba(255, 0, 0, 0.8); padding: 30px; border-radius: 10px; z-index: 6000; display: none; 
+}
+.holographic-shop.active { display: block; }
+.shop-grid { display: flex; flex-direction: column; gap: 10px; margin-bottom: 20px;}
+.shop-item { display: flex; justify-content: space-between; padding: 15px; border: 1px solid rgba(255,0,0,0.5); }
+.holo-border { background: rgba(255, 0, 0, 0.05); }
+.glow-red { text-shadow: 0 0 15px #ff0000; margin-bottom: 25px; }
+
+/* AUDIO CONTROLLER (HOLOGRAM KÉP) */
+#audio-controller { position: fixed; top: 20px; right: 20px; z-index: 20000; display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+#audio-toggle { font-size: 20px; cursor: pointer; background: rgba(10, 0, 15, 0.85); border: 2px solid #ff0000; padding: 8px 12px; border-radius: 5px; box-shadow: 0 0 10px rgba(255, 0, 0, 0.5); text-shadow: 0 0 10px #00ffff; transition: all 0.3s ease; }
+#audio-toggle:hover { transform: scale(1.1); box-shadow: 0 0 20px rgba(255, 0, 0, 0.9); border-color: #00ffff; }
+.audio-panel { background: rgba(10, 0, 15, 0.9); border: 2px solid #00ffff; padding: 15px; border-radius: 8px; display: flex; flex-direction: column; gap: 15px; box-shadow: 0 0 15px #00ffff, inset 0 0 10px #ff0000; transition: max-height 0.3s ease, opacity 0.3s ease, padding 0.3s ease; overflow: hidden; transform-origin: top right; max-height: 150px; opacity: 1; }
+#audio-controller.collapsed .audio-panel { max-height: 0; opacity: 0; padding: 0 15px; border: none; box-shadow: none; }
+.audio-row { display: flex; align-items: center; justify-content: space-between; gap: 15px; width: 160px; }
+input[type="range"] { -webkit-appearance: none; width: 100px; height: 8px; background: #000; border: 1px solid #ff0000; box-shadow: inset 0 0 5px #ff0000; outline: none; }
+input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 10px; height: 18px; background: #00ffff; border: 1px solid #fff; cursor: pointer; box-shadow: 0 0 8px #00ffff, 0 0 15px #00ffff; }
+
+/* BUTTONS, ALERT & GAME BOARD CŨ */
+.btn { background-color: #ff9800; color: white; border: none; padding: 10px 25px; font-size: 16px; font-weight: bold; border-radius: 5px; cursor: pointer; box-shadow: 0 3px 6px rgba(0,0,0,0.3); transition: 0.2s; }
+.btn-pass { background-color: #e53935; }
+#custom-alert { position: fixed; top: -100px; left: 50%; transform: translateX(-50%); background: rgba(0, 0, 0, 0.85); color: #fff; border: 2px solid #ff9800; border-radius: 8px; padding: 12px 30px; font-size: 16px; font-weight: bold; box-shadow: 0 5px 15px rgba(0,0,0,0.6); z-index: 30000; pointer-events: none; transition: 0.3s; opacity: 0; }
+#custom-alert.show { animation: slide-down-fade 2.2s ease-in-out forwards; }
+@keyframes slide-down-fade { 0% { top: -100px; opacity: 0; } 10% { top: 25px; opacity: 1; } 90% { top: 25px; opacity: 1; } 100% { top: -100px; opacity: 0; } }
+
+#game-screen { width: 100%; height: 100%; position: absolute; top:0; left:0; background: #1b5e20; z-index: 50;} 
+#game-board { width: 850px; height: 550px; border: 3px solid #fff; margin: 10px auto; position: relative; border-radius: 15px; background-color: #2e7d32; box-shadow: inset 0 0 50px rgba(0,0,0,0.4); overflow: hidden; }
+.player-container { position: absolute; display: flex; flex-direction: column; align-items: center; background: rgba(0, 0, 0, 0.5); padding: 8px; border-radius: 8px; width: 110px; transition: all 0.3s; border: 2px solid transparent; box-sizing: border-box; }
+.player-container.active-turn { border-color: #ffeb3b; box-shadow: 0 0 15px #ffeb3b; animation: pulse-border 1.5s infinite; }
+@keyframes pulse-border { 0% { box-shadow: 0 0 5px #ffeb3b; } 50% { box-shadow: 0 0 20px #ffeb3b; } 100% { box-shadow: 0 0 5px #ffeb3b; } }
+.player-container.passed { opacity: 0.5; background: rgba(244, 67, 54, 0.3); }
+#bot-left-box  { left: 30px; top: 40%; transform: translateY(-50%); }
+#bot-right-box { right: 30px; top: 40%; transform: translateY(-50%); }
+#bot-top-box   { top: 20px; left: 50%; transform: translateX(-50%); }
+#player-me-box { bottom: 125px; left: 20px; }
+.player-name { font-size: 13px; font-weight: bold; margin-bottom: 3px; color: #ffffff; }
+.active-turn .player-name { color: #ffeb3b; }
+.player-coins { font-size: 12px; color: #ffeb3b; font-weight: bold; margin-bottom: 3px; }
+.card-count-badge { background-color: #d32f2f; color: white; font-size: 11px; font-weight: bold; padding: 1px 6px; border-radius: 10px; margin-top: 4px; }
+.pass-text { color: #ff1744; font-weight: bold; font-size: 12px; margin-top: 5px; }
+.player-hand { display: flex; justify-content: center; position: absolute; gap: -40px; bottom: 15px; width: 100%; height: 105px; }
+#center-play-area { position: absolute; top: 45%; left: 50%; transform: translate(-50%, -50%); width: 420px; height: 160px; border: 2px dashed rgba(255,255,255,0.2); border-radius: 10px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; background: rgba(0, 0, 0, 0.05); }
+#center-cards-slot { display: flex; justify-content: center; gap: 5px; }
+#combo-type-title { font-size: 14px; color: #ffeb3b; font-weight: bold; height: 18px; }
+.card { width: 65px; height: 91px; border-radius: 4px; box-shadow: 2px 2px 5px rgba(0,0,0,0.5); transition: 0.15s; background-color: white; object-fit: fill; }
+.deal-animation { animation: deal-card-effect 0.5s ease-out forwards; opacity: 0; }
+@keyframes deal-card-effect { 0% { transform: translate(0, -150px) scale(0.3); opacity: 0; } 100% { transform: translate(0, 0) scale(1); opacity: 1; } }
+.play-animation { animation: play-card-effect 0.25s ease-out forwards; }
+@keyframes play-card-effect { 0% { transform: translateY(100px) scale(0.6); opacity: 0; } 100% { transform: translateY(0) scale(1); opacity: 1; } }
+#player-bottom .card:hover { transform: translateY(-15px); cursor: pointer; }
+.card.selected { transform: translateY(-25px) !important; border: 2px solid #ffeb3b; box-shadow: 0 0 15px rgba(255, 235, 59, 0.9); }
+#controls { margin-top: 15px; height: 45px; }
+/* --- HIỆU ỨNG VĂNG BÀI ONLINE V2 --- */
+.card.play-animation {
+    animation: popIn 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+    transform-origin: center;
+}
+
+@keyframes popIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+/* Hiệu ứng viền phát sáng khi tới lượt để phân biệt ai đang cầm cái */
+.active-turn {
+    box-shadow: 0 0 20px #ffeb3b !important;
+    border: 2px solid #ffeb3b !important;
+    transition: all 0.3s ease;
+}
